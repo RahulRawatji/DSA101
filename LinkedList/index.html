@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List</title>
+    <script src="index.js" defer></script>
+    <link ref="style.css">
+</head>
+
+<body>
+    <span>Look in Dev Tool Console</span>
+
+<pre>
+class Node{
+    constructor(value){
+        this.value = value;
+        this.next = null;
+    } 
+}  
+</pre>
+<pre>
+class LinkedList{
+    constructor(value){
+         const node = new Node(value)
+         this.head = node;
+         this.tail = this.head;
+         this.lenght = 1;
+    }
+
+    push(value){
+        const node = new Node(value);
+        if(!this.head){
+            this.head = node;
+            this.tail = this.head;
+            this.lenght = 1
+        }else{
+            this.tail.next = node;
+            this.tail = node;
+            this.lenght = this.lenght + 1;
+        }
+        return this
+    }
+
+    pop(){
+        if(!this.head) return this.head;
+        let temp = this.head;
+        let prev = null;
+        while(temp.next != null){
+            prev = temp;  // 2 - 3 - 4 - 5-null
+            temp = temp.next;
+        }
+        this.tail = prev;
+        return temp;
+    }
+    
+    iterate(){
+        if(!this.head) return "empty";
+        let p = this.head;
+        while(p != this.tail){
+            console.log(p.value);
+            p = p.next;
+        }
+    }
+}
+</pre>
+
+<p style="font-weight: bold;">Reverse A Linked List : Three Pointers Required</p>
+<pre>
+    var reverseList = function(head) {
+        let curr = null;
+        let prev = null;
+        let next = head;
+        if(!head) return head;
+        while(next){
+            curr = next;
+            next = next.next;
+            curr.next = prev;
+            prev = curr;
+        }
+        return curr
+    };
+</pre>
+</body>
+
+</html>
